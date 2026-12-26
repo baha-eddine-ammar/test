@@ -48,7 +48,9 @@ export function startClock(onTick: (time: number) => void, onUnavailable: () => 
         clearTimeout(timeout)
       }
       if (controller !== active) return
-      if (!response.ok || Number(response.headers.get('Age')) > 0) throw new Error('No fresh response')
+      if (!response.ok) throw new Error('Time request failed')
+      // GitHub Pages stamps Date at its edge on both HIT and MISS responses.
+      // Age describes the cached SVG, not the age of this response's Date.
       bounds = sampleBounds(response.headers.get('Date'), sent, performance.now(), previous)
       offset = (bounds.lower + bounds.upper) / 2
       tick()

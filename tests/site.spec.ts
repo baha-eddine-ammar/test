@@ -157,15 +157,18 @@ test('the letter and calendar work with the keyboard, and sound is opt-in', asyn
   expect(await page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.paused)).toBeTruthy()
 })
 
-test('uncached host time is required and a reconnect restores the countdown', async ({ page }) => {
-  let fresh = false
+test('reconnect uses a valid edge Date even when the asset has a cache age', async ({ page }) => {
+  let connected = false
   await page.route('**/heart.svg?time=*', route => route.fulfill({
-    status: 200, headers: { Date: new Date(start).toUTCString(), Age: fresh ? '0' : '300' },
+    status: 200, headers: {
+      Date: connected ? new Date(start).toUTCString() : 'unavailable',
+      Age: '300', 'X-Cache': 'HIT',
+    },
   }))
   await page.goto('./')
   await expect(page.getByRole('status')).toBeVisible()
   await expect(page.locator('.phrase')).toHaveCount(0)
-  fresh = true
+  connected = true
   await page.evaluate(() => dispatchEvent(new Event('online')))
   await expect(page.locator('.days .digits')).toHaveText('78')
   await expect(page.locator('.phrase p')).toHaveText(['Je t’aime.', 'Tu es magnifique.'])
