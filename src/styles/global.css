@@ -1,0 +1,150 @@
+@import './backdrop.css';
+@import './controls.css';
+@import './countdown.css';
+@import './words.css';
+
+:root {
+  color-scheme: dark;
+  --night: #080605;
+  --champagne: #e9c7a9;
+  --pearl: #ffdbc2;
+  --ivory: #f4e9de;
+  --bronze: #a98770;
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --script: 'Herr Von Muellerhoff', cursive;
+  font-family: 'Manrope Variable', sans-serif;
+  color: var(--champagne);
+  background: var(--night);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, figure { margin: 0; }
+body { min-width: 280px; }
+button, input { font: inherit; }
+button, a {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:hover, a:hover { color: var(--ivory); }
+:focus-visible { outline: 2px solid var(--pearl); outline-offset: 4px; }
+svg { display: block; }
+.scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  background: #060403;
+}
+.composition {
+  width: min(42.2vw, 75svh);
+  margin-left: 75%;
+  transform: translateX(-50%);
+  container-type: inline-size;
+  text-align: center;
+}
+.content { padding: 3cqi 0; }
+.label {
+  text-transform: uppercase;
+  letter-spacing: .33em;
+  text-indent: .33em;
+  font-weight: 500;
+  line-height: 1.35;
+  font-size: max(10px, 2.1cqi);
+}
+.dedication { position: relative; }
+h1 {
+  position: relative;
+  font: 400 17.6cqi/1.1 var(--script);
+  padding: 1.4cqi 11cqi 0 0;
+  letter-spacing: .025em;
+  color: var(--pearl);
+  text-shadow: 0 0 .09em #ed845b60, 0 0 .28em #cf805147;
+  white-space: nowrap;
+}
+h1 span { font-family: 'Great Vibes', cursive; font-size: .88em; line-height: 0; }
+h1 .flourish {
+  position: absolute;
+  width: 32cqi;
+  height: auto;
+  top: 1.6cqi;
+  left: 69%;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px #ee915966);
+}
+.subtitle { margin-top: 1.9cqi; letter-spacing: .49em; }
+.signature { margin-top: 2.6cqi; }
+.ornament, .words h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqi;
+}
+.ornament svg { width: 3.7cqi; height: auto; }
+.ornament::before, .ornament::after, .words h2::before, .words h2::after {
+  content: '';
+  background: linear-gradient(90deg, transparent, #a56e4f);
+  width: 32%;
+  height: 1px;
+  opacity: .53;
+}
+.ornament::after, .words h2::after { transform: scaleX(-1); }
+.signature p { margin-top: 1.3cqi; font-size: max(9px, 1.7cqi); letter-spacing: .26em; }
+.waiting { font-size: 14px; line-height: 1.5; margin-top: 1em; }
+
+@media (min-aspect-ratio: 21/10) and (min-width: 901px) {
+  .composition { margin-left: 71%; }
+}
+@media (max-aspect-ratio: 6/5) and (min-width: 761px) {
+  .composition { width: 48vw; margin-left: 73%; }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+  .scene { align-items: end; }
+  .composition {
+    width: min(90vw, 46svh);
+    min-width: min(283px, 90vw);
+    margin: 0 auto;
+    transform: none;
+    padding-top: 33svh;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .content { padding: 0 0 2cqi; }
+  .label { font-size: max(10px, 2.55cqi); }
+  .subtitle { letter-spacing: .38em; }
+  h1 { font-size: 18.7cqi; }
+  h1 .flourish { left: 71%; width: 29cqi; }
+  .signature p { font-size: max(9px, 2.25cqi); letter-spacing: .15em; }
+}
+
+@media (orientation: portrait) and (max-height: 720px) {
+  .composition { padding-top: 30svh; padding-bottom: 4px; }
+  .portrait { width: 161vw; }
+  .signature { margin-top: 1.2cqi; }
+  .signature p { margin-top: .65cqi; letter-spacing: .1em; }
+  .words { padding-block: 2cqi; }
+  .translations { margin-top: .8cqi; }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .composition { width: min(46vw, 73svh); margin-left: 71%; }
+  .top { top: 2svh; }
+  .date-link { font-size: 11px; }
+  .date-link span { width: 32px; }
+  .label, .units .label { font-size: max(8px, 2.5cqi); letter-spacing: .2em; }
+  .words { padding-block: 1.6cqi; }
+  .words h2::before, .words h2::after { width: 18%; }
+  .phrase span { font-size: 9px; }
+  .journey { margin-block: 3cqi 2cqi; }
+  .signature { display: none; }
+  .phrase p.medium, .phrase p.long { font-size: max(13px, 4.4cqi); }
+}

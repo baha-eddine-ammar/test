@@ -1,0 +1,127 @@
+.countdown { margin-top: 3cqi; }
+.days, .unit, .distance, .beacon { position: relative; }
+.digits {
+  font: 400 10.3cqi/.9 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  display: flex;
+  justify-content: center;
+  color: #f1cbae;
+}
+.place { width: .53em; }
+.place > span { display: block; }
+.days .digits {
+  transform: scaleX(1.07);
+  font-size: 31cqi;
+  line-height: .85;
+  color: var(--pearl);
+  text-shadow: 0 0 .09em #ffb08070, 0 0 .22em #ae4d326b;
+}
+.days .digits[data-length="3"] { font-size: 26cqi; line-height: 1.015; }
+.days .digits[data-length="4"] { font-size: 20cqi; line-height: 1.318; }
+.days .digits[data-length="5"], .days .digits[data-length="6"] { font-size: 14cqi; line-height: 1.882; }
+.days .place { width: .48em; }
+.orbit {
+  position: absolute;
+  width: 68%;
+  top: 3.3cqi;
+  left: 16%;
+  overflow: visible;
+  pointer-events: none;
+}
+.satellite {
+  fill: #ffe6d2;
+  filter: drop-shadow(0 0 2px #ffdbb2) drop-shadow(0 0 8px #ff9259) drop-shadow(0 0 15px #ef8757);
+}
+.days .label { letter-spacing: .59em; text-indent: .59em; font-size: max(12px, 2.8cqi); }
+.units { display: flex; justify-content: center; margin: 2.2cqi auto 0; width: 90%; }
+.unit { flex: 1; }
+.units .label { margin-top: 1cqi; font-size: max(10px, 2.12cqi); letter-spacing: .36em; }
+.unit + .unit::before {
+  content: '';
+  position: absolute;
+  top: 37%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  width: .86cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #ffe7d0;
+  box-shadow: 0 0 .65cqi .11cqi #ff965b, 0 0 2cqi .4cqi #b95f3da1;
+}
+.journey { margin: 4.2cqi auto 2.45cqi; width: 84%; }
+.distance { display: grid; place-items: center; height: 8.8cqi; }
+/* Two equal 12cqi name boxes meet the 9cqi heart box on opposite sides.
+   6 + 4.5 = 10.5cqi from each name's center to the heart's center. */
+.name {
+  --radius: calc(37cqi - var(--progress) * 26.5cqi);
+  width: 12cqi;
+  position: absolute;
+  font: 500 4.2cqi/1 var(--serif);
+  letter-spacing: .12em;
+  text-indent: .12em;
+  transition: transform .8s linear;
+}
+.van { transform: translateX(calc(-1 * var(--radius))); }
+.baha { transform: translateX(var(--radius)); }
+.beacon {
+  width: 9cqi;
+  color: #ffe4c9;
+}
+.beacon svg {
+  width: 90%;
+  margin: auto;
+  height: auto;
+  filter: drop-shadow(0 0 .38cqi #ffbf98) drop-shadow(0 0 1cqi #fa8550) drop-shadow(0 0 2cqi #c35934);
+}
+.beacon::before, .beacon::after {
+  content: '';
+  position: absolute;
+  width: 38cqi;
+  height: 14cqi;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, #ffab7440, transparent 63%);
+  z-index: -1;
+}
+.beacon::after {
+  background:
+    radial-gradient(.21cqi circle at 21% 33%, #ffdbb5, transparent) 0 0 / 8% 22%,
+    radial-gradient(.24cqi circle at 48% 60%, #ffc09b, transparent) 0 0 / 5% 31%,
+    radial-gradient(.27cqi circle at 93% 12%, #ffe4cf, transparent) 0 0 / 13% 37%;
+  mask-image: radial-gradient(ellipse, black, transparent 70%);
+  transform: translate(-50%, -50%) rotate(-7deg);
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 2.3cqi;
+  margin-top: 1.7cqi;
+  font-size: max(10px, 1.9cqi);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .09em;
+  color: #ddb89d;
+  line-height: 1.4;
+}
+.track { flex: 1; height: 2px; background: #a97b5b4d; }
+.fill {
+  height: 100%;
+  background: var(--pearl);
+  box-shadow: 0 0 .8cqi #ffc194;
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+  transition: transform .8s linear;
+}
+.together .beacon { color: #fff5eb; }
+.together .beacon svg { fill: #ffd1a9; }
+.together .name, .together .fill { transition: none; }
+.together .dedication h1 { padding: 0; font-size: 12.4cqi; line-height: 1.56; }
+
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+  .countdown { margin-top: 2.6cqi; }
+  .journey { margin: 4.5cqi auto 3.2cqi; width: 90%; }
+  .name { font-size: 4.8cqi; }
+  .units { width: 98%; }
+  .units .label { letter-spacing: .25em; font-size: max(9px, 2.5cqi); }
+  .progress { margin-top: 3cqi; }
+}

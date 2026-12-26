@@ -1,0 +1,56 @@
+.words {
+  border-radius: 5cqi;
+  border: 1px solid #bc826653;
+  background:
+    radial-gradient(ellipse at 100% 100%, #4c272750, transparent 50%),
+    linear-gradient(105deg, #28151150, #0c090863 38%, #10090838 65%, #3d211d50);
+  padding: 1.85cqi 3cqi 2.5cqi;
+}
+.words h2 { letter-spacing: .29em; white-space: nowrap; }
+.words h2::before, .words h2::after { width: 28%; opacity: .94; }
+.translations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  margin-top: 1.6cqi;
+  min-height: 10.5cqi;
+}
+.translations::after {
+  content: '';
+  position: absolute;
+  inset: 9% 50% 4%;
+  width: 1px;
+  background: linear-gradient(#d99f783b, #ebbb92bf, #d99f783b);
+}
+.phrase {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.6cqi;
+  justify-content: center;
+  gap: .6cqi;
+}
+.phrase p {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  font: italic 500 6.3cqi/1.12 var(--serif);
+  text-wrap: balance;
+  color: var(--pearl);
+}
+.phrase p.medium { font-size: max(17px, 4.75cqi); }
+.phrase p.long { font-size: max(16px, 4.15cqi); }
+.phrase p:is(:lang(it), :lang(es), :lang(fr), :lang(pt), :lang(en), :lang(ca)):not(.long) {
+  font: 400 7.4cqi/1 var(--script);
+  letter-spacing: .025em;
+}
+.phrase p:is(:lang(ta), :lang(th), :lang(bn), :lang(hi), :lang(ne), :lang(ur), :lang(ka), :lang(hy)) {
+  font: 400 max(15px, 3.35cqi)/1.55 sans-serif;
+}
+.phrase p:is(:lang(zh), :lang(ja), :lang(ko), :lang(yue)) { font: 400 max(16px, 4cqi)/1.4 serif; }
+.phrase span { font-size: max(10px, 2cqi); letter-spacing: .08em; }
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 9/10) {
+  .words { padding: 2.8cqi 1cqi 3cqi; }
+  .words h2::before, .words h2::after { width: 21%; }
+  .translations { min-height: 12cqi; margin-top: 2cqi; }
+  .phrase span { font-size: max(11px, 2.6cqi); }
+}

@@ -1,0 +1,63 @@
+.light { animation: breathe 8s ease-in-out infinite alternate; }
+.beacon::before { animation: breathe 2.4s ease-in-out infinite alternate; }
+.content, dialog[open], .translations { animation: reveal .6s ease-out; }
+.place > span { animation: change .28s ease-out; }
+.wave[aria-pressed="true"] span { animation-name: wave; animation-duration: .68s; animation-iteration-count: infinite; animation-direction: alternate; }
+.petals i {
+  position: absolute;
+  top: -10%;
+  width: clamp(22px, 2.4vw, 55px);
+  aspect-ratio: 1.64;
+  background: radial-gradient(ellipse at 10% 12%, #22050a 15%, #5c0a1f 59%, #9e213955 78%);
+  box-shadow: inset 0 -1px 4px #98001a45;
+  border-radius: 98% 4% 85% 18%;
+  filter: blur(1.2px);
+  animation: drift 31s linear infinite;
+}
+.petals i:first-child { left: 52%; }
+.petals i:nth-child(2) { left: 95%; animation-duration: 39s; }
+.petals i:nth-child(3) { left: 51%; }
+.petals i:nth-child(4) { left: 3%; animation-duration: 37s; filter: blur(3px); }
+.petals i:last-child { left: 97%; animation-duration: 49s; filter: blur(3px); }
+.celebration { position: absolute; top: 63%; left: 50%; pointer-events: none; }
+.celebration i { display: block; position: absolute; transform: rotate(var(--angle)); animation: burst 3s ease-out both; }
+.celebration i::after {
+  content: '';
+  display: block;
+  width: .75cqi;
+  height: .75cqi;
+  border-radius: 50%;
+  background: var(--pearl);
+  box-shadow: 0 0 1cqi #ff9151;
+}
+.celebration i:nth-child(odd)::after {
+  width: 2.4cqi;
+  height: 1.45cqi;
+  border-radius: 90% 5%;
+  background: #922638;
+  box-shadow: none;
+}
+.together .beacon { animation: reunion 2.1s ease-out; }
+@keyframes reveal { from { opacity: .6; } }
+@keyframes change { from { opacity: .72; transform: translateY(-.02em); } }
+@keyframes wave { from { transform: scaleY(.55); } to { transform: scaleY(1.36); } }
+@keyframes breathe { from { opacity: .56; } to { opacity: 1; } }
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(22deg); opacity: 0; }
+  13%, 80% { opacity: .62; }
+  48% { transform: translate(-2vw, 58svh) rotate(-58deg) rotateX(46deg); }
+  100% { transform: translate(.7vw, 119svh) rotate(41deg); opacity: 0; }
+}
+@keyframes burst {
+  0% { opacity: 0; translate: 0; scale: .4; }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--angle)) translateY(-46cqi); scale: 1.1; }
+}
+@keyframes reunion { 25% { transform: scale(1.36); } }
+@media (max-width: 760px) {
+  .petals i:nth-child(-n+3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .celebration, .petals { display: none; }
+}
